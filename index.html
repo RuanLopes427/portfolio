@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ruan Lopes — Analista de Dados</title>
+<meta name="description" content="Analista de dados em logística: auditoria de frete, pipelines e dashboards em Power BI usados na operação e pela diretoria.">
+<meta name="author" content="Ruan Estevão Barbosa Lopes">
+<meta name="theme-color" content="#E6E7E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141719" media="(prefers-color-scheme: dark)">
+
+<!-- Ao publicar no GitHub Pages, troque a URL abaixo pelo endereço real do site. -->
+<link rel="canonical" href="https://ruanlopes427.github.io/portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ruan Lopes — Analista de Dados">
+<meta property="og:description" content="Auditoria de frete CT-e, pipelines em Python e PostgreSQL, dashboards em Power BI para operação logística.">
+<meta property="og:url" content="https://ruanlopes427.github.io/portfolio/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- A ordem destes arquivos é a cascata: tokens primeiro, movimento por último. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/topbar.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/cases.css">
+<link rel="stylesheet" href="assets/css/panels.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+
+<!-- Tema aplicado antes da primeira pintura: sem isso, quem usa tema escuro vê um flash branco. -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('tema');
+    if (t) { document.documentElement.setAttribute('data-theme', t); }
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script defer src="assets/js/theme.js"></script>
+<script defer src="assets/js/ledger.js"></script>
+<script defer src="assets/js/reveal.js"></script>
+<script defer src="assets/js/cv.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#topo" class="topbar-name"><b>Ruan</b> <span class="mid">Estevão Barbosa</span> Lopes</a>
+  <nav class="topbar-nav">
+    <a href="#agora" class="hide-sm">Agora</a>
+    <a href="#trabalho">Trabalho</a>
+    <a href="#ferramentas" class="hide-sm">Ferramentas</a>
+    <a href="#contato">Contato</a>
+    <button class="cv-btn" type="button" data-cv>
+      Currículo
+      <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5v8M3.4 6.4 7 10l3.6-3.6M2.2 12h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro e escuro">
+      <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v2.2M12 20.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M1.6 12h2.2M20.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="topo">
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow mono"><span class="status-dot"></span> Dados aplicados à operação logística · Recife-PE</p>
+    <h1>Eu conheço o dado <em>antes</em> dele virar dashboard.</h1>
+    <p class="hero-lead">
+      Trabalho na operação logística da Auto Norte Distribuidora de Peças: audito frete CIF e FOB,
+      encontro cobrança indevida e construo os painéis que a equipe usa na rotina e a diretoria usa
+      para decidir. <strong>Vim do processo que gera o número</strong> — é por isso que sei onde ele costuma quebrar.
+    </p>
+
+    <div class="meta">
+      <div class="meta-cell">
+        <span class="meta-k mono">Cargo atual</span>
+        <p class="meta-v">Auxiliar de Logística<span>Auto Norte Distribuidora de Peças · desde fev/2025</span></p>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-k mono">Foco</span>
+        <p class="meta-v">Análise de dados e BI<span>Custo logístico, frete e faturamento</span></p>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-k mono">Formação</span>
+        <p class="meta-v">Análise e Desenvolvimento de Sistemas<span>UNINTER · 2026–2028</span></p>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-k mono">Stack</span>
+        <p class="meta-v">Power BI · DAX · SQL<span>PostgreSQL · Python · Star Schema</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSINATURA: uma fita de registros de CT-e, como sai da auditoria -->
+  <div class="ledger" aria-hidden="true">
+    <div class="ledger-track" id="ledgerTrack"></div>
+  </div>
+  <div class="wrap">
+    <p class="ledger-note mono">
+      <span>Amostra sintética de registros de CT-e.</span>
+      <span>Em produção, a regra classifica cerca de 1.270 documentos por dia —</span>
+      <a href="#cte">ver o projeto</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─── AGORA ────────────────────────────────────────────────── -->
+<section class="section" id="agora">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Onde estou agora</h2>
+      <span class="mono">Ago/2026</span>
+    </div>
+    <div class="now-grid reveal">
+      <div>
+        <p>
+          Comecei na logística conferindo frete no papel e no ERP. Hoje faço a mesma pergunta com dados:
+          <strong>quanto custou, para quem, e por quê.</strong> A diferença é que a resposta hoje sai de um
+          modelo, não de uma planilha refeita todo mês.
+        </p>
+        <p>
+          Nos últimos meses saí do Power BI puro e passei a montar a base antes dele: extração via API,
+          banco relacional, regra de negócio em SQL e execução automática. O projeto de auditoria de frete
+          nasceu disso e <strong>está rodando em produção</strong>.
+        </p>
+        <p>
+          O que me interessa é exatamente esse ponto de encontro: <strong>entender o processo conta
+          tanto quanto dominar a ferramenta</strong>. É o que tento mostrar nos projetos abaixo.
+        </p>
+      </div>
+      <div class="now-list">
+        <div class="now-item">
+          <span class="mono">Rotina</span>
+          <div>Custo de frete CIF e FOB<span>Acompanhamento por filial, fornecedor e transportadora</span></div>
+        </div>
+        <div class="now-item">
+          <span class="mono">Entregas</span>
+          <div>Painéis e relatório trimestral<span>Power BI para a operação; apresentação de custos para a diretoria</span></div>
+        </div>
+        <div class="now-item">
+          <span class="mono">Construindo</span>
+          <div>Pipeline de auditoria fiscal<span>Python, PostgreSQL e execução diária em nuvem</span></div>
+        </div>
+        <div class="now-item">
+          <span class="mono">Estudando</span>
+          <div>Análise e Desenvolvimento de Sistemas<span>UNINTER, em paralelo ao trabalho</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRABALHO ─────────────────────────────────────────────── -->
+<section class="section" id="trabalho">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Trabalho</h2>
+      <span class="mono">4 projetos · 2025–2026</span>
+    </div>
+
+    <!-- CASO — CT-e -->
+    <article class="case reveal" id="cte">
+      <div class="case-side">
+        <div class="side-block">
+          <span class="side-k mono">Ano</span>
+          <p class="side-v"><b>2026</b></p>
+        </div>
+        <div class="side-block">
+          <span class="side-k mono">Contexto</span>
+          <p class="side-v">Trabalho real, distribuidora de autopeças. Dados da empresa fora do repositório.</p>
+        </div>
+        <div class="side-block">
+          <span class="side-k mono">O que fiz</span>
+          <p class="side-v">Regra de negócio · Modelagem do banco · Extração via API · Automação</p>
+        </div>
+        <div class="side-block">
+          <span class="side-k mono">Stack</span>
+          <div class="tag-list">
+            <span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Python</span>
+            <span class="tag">API REST</span><span class="tag">GitHub Actions</span><span class="tag">Power BI</span>
+          </div>
+        </div>
+        <div class="side-block"><span class="badge-live">Em produção</span></div>
+      </div>
+
+      <div class="case-main">
+        <h3 class="case-title">Auditoria de frete CT-e</h3>
+        <p class="case-thesis">Achar o frete que a empresa pagou sem dever pagar — todo dia, sem ninguém conferir documento por documento.</p>
+
+        <div class="case-block">
+          <span class="block-k mono">O problema</span>
+          <p>
+            Parte dos fornecedores negocia frete <strong>CIF</strong>: o transporte é por conta deles, e o preço da
+            mercadoria já embute esse custo. Mas quem emite o CT-e é a transportadora, e às vezes o documento sai
+            com a distribuidora como tomadora mesmo assim. O erro nasce em dois lugares — o fornecedor indica errado
+            na nota, ou a transportadora erra ao emitir. Os dois casos produzem o mesmo sintoma: uma cobrança que
+            não era nossa, misturada a milhares de cobranças que eram.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <span class="block-k mono">Como a regra decide</span>
+          <div class="diagram">
+            <div class="diagram-scroll">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" style="width:100%;height:auto" role="img" aria-labelledby="tituloDiagrama descDiagrama" preserveAspectRatio="xMidYMid meet">
+              <title id="tituloDiagrama">Fluxo do pipeline de auditoria de frete CT-e</title>
+              <desc id="descDiagrama">Faixa de coleta: cofre fiscal SIEG, extração em Python, PostgreSQL e regra SQL. Em seguida, a árvore de decisão que classifica cada CT-e de entrada em transferência interna, sem divergência ou cobrado indevidamente.</desc>
+
+              <style>
+                .d-box     { fill:none; stroke:var(--ink,#16181A); stroke-width:1; }
+                .d-dec     { fill:none; stroke:var(--rule,#C6C9C0); stroke-width:1; }
+                .d-out     { fill:none; stroke:var(--accent,#0E5A5B); stroke-width:1; }
+                .d-out-al  { fill:var(--flag,#A32B22); fill-opacity:.10; stroke:var(--flag,#A32B22); stroke-width:1; }
+                .d-rule    { stroke:var(--rule,#C6C9C0); stroke-width:1; }
+                .d-line    { stroke:var(--ink-2,#585D5E); stroke-width:1; fill:none; }
+                .d-head    { fill:var(--ink-2,#585D5E); }
+
+                .t-eyebrow { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:12px; letter-spacing:.16em; fill:var(--ink-3,#868B89); }
+                .t-label   { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:13px; letter-spacing:.1em; fill:var(--ink,#16181A); }
+                .t-label-a { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:13px; letter-spacing:.1em; fill:var(--accent,#0E5A5B); }
+                .t-label-f { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:13px; letter-spacing:.1em; fill:var(--flag,#A32B22); }
+                .t-idx     { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:11px; letter-spacing:.12em; fill:var(--ink-3,#868B89); }
+                .t-branch  { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+                             font-size:11px; letter-spacing:.12em; fill:var(--ink-2,#585D5E); }
+                .t-ask     { font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+                             font-size:15.5px; fill:var(--ink,#16181A); }
+                .t-note    { font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+                             font-size:13px; fill:var(--ink-2,#585D5E); }
+              </style>
+
+              <defs>
+                <marker id="seta" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+                  <path class="d-head" d="M0 0 L10 4 L0 8 Z"/>
+                </marker>
+              </defs>
+
+              <!-- ══ FAIXA 1 — COLETA ═════════════════════════════════════════ -->
+              <text class="t-eyebrow" x="30" y="40">COLETA</text>
+              <line class="d-rule" x1="30" y1="52" x2="1070" y2="52"/>
+
+              <!-- 1. Cofre fiscal -->
+              <rect class="d-box" x="30" y="80" width="220" height="54"/>
+              <text class="t-label" x="44" y="112">COFRE FISCAL SIEG</text>
+              <text class="t-note"  x="30" y="156">API REST, autenticação em dois níveis</text>
+              <line class="d-line" x1="258" y1="107" x2="288" y2="107" marker-end="url(#seta)"/>
+
+              <!-- 2. Extração -->
+              <rect class="d-box" x="296" y="80" width="220" height="54"/>
+              <text class="t-label" x="310" y="112">EXTRAÇÃO PYTHON</text>
+              <text class="t-note"  x="296" y="156">CT-e e NF-e, carga incremental</text>
+              <line class="d-line" x1="524" y1="107" x2="554" y2="107" marker-end="url(#seta)"/>
+
+              <!-- 3. Banco -->
+              <rect class="d-box" x="562" y="80" width="220" height="54"/>
+              <text class="t-label" x="576" y="112">POSTGRESQL</text>
+              <text class="t-note"  x="562" y="156">10 tabelas e 2 views</text>
+              <line class="d-line" x1="790" y1="107" x2="820" y2="107" marker-end="url(#seta)"/>
+
+              <!-- 4. Regra -->
+              <rect class="d-box" x="828" y="80" width="220" height="54"/>
+              <text class="t-label" x="842" y="112">REGRA SQL</text>
+              <text class="t-note"  x="828" y="156">classificação de cada documento</text>
+
+              <!-- ══ FAIXA 2 — DECISÃO ════════════════════════════════════════ -->
+              <text class="t-eyebrow" x="30" y="228">COMO A REGRA DECIDE</text>
+              <line class="d-rule" x1="30" y1="240" x2="1070" y2="240"/>
+
+              <!-- entrada -->
+              <rect class="d-box" x="30" y="292" width="170" height="64"/>
+              <text class="t-label" x="44" y="329">CT-e DE ENTRADA</text>
+              <line class="d-line" x1="200" y1="324" x2="242" y2="324" marker-end="url(#seta)"/>
+
+              <!-- teste 01 -->
+              <rect class="d-dec" x="250" y="292" width="280" height="64"/>
+              <text class="t-idx" x="264" y="316">TESTE 01</text>
+              <text class="t-ask" x="264" y="338">Remetente é filial do grupo?</text>
+              <line class="d-line" x1="530" y1="324" x2="752" y2="324" marker-end="url(#seta)"/>
+              <text class="t-branch" x="641" y="316" text-anchor="middle">SIM</text>
+              <line class="d-line" x1="390" y1="356" x2="390" y2="384" marker-end="url(#seta)"/>
+              <text class="t-branch" x="402" y="376">NÃO</text>
+
+              <!-- teste 02 -->
+              <rect class="d-dec" x="250" y="392" width="280" height="64"/>
+              <text class="t-idx" x="264" y="416">TESTE 02</text>
+              <text class="t-ask" x="264" y="438">Fornecedor é CIF no cadastro?</text>
+              <line class="d-line" x1="530" y1="424" x2="752" y2="424" marker-end="url(#seta)"/>
+              <text class="t-branch" x="641" y="416" text-anchor="middle">NÃO</text>
+              <line class="d-line" x1="390" y1="456" x2="390" y2="484" marker-end="url(#seta)"/>
+              <text class="t-branch" x="402" y="476">SIM</text>
+
+              <!-- teste 03 -->
+              <rect class="d-dec" x="250" y="492" width="280" height="64"/>
+              <text class="t-idx" x="264" y="516">TESTE 03</text>
+              <text class="t-ask" x="264" y="538">Grupo aparece como tomador?</text>
+              <line class="d-line" x1="530" y1="524" x2="752" y2="524" marker-end="url(#seta)"/>
+              <text class="t-branch" x="641" y="516" text-anchor="middle">SIM</text>
+              <line class="d-line" x1="390" y1="556" x2="390" y2="578" marker-end="url(#seta)"/>
+              <text class="t-branch" x="402" y="576">NÃO · SEM DIVERGÊNCIA</text>
+
+              <!-- saídas -->
+              <rect class="d-out" x="760" y="292" width="280" height="64"/>
+              <text class="t-label-a" x="774" y="322">TRANSFERÊNCIA INTERNA</text>
+              <text class="t-note"    x="774" y="340">movimento entre filiais do grupo</text>
+
+              <rect class="d-out" x="760" y="392" width="280" height="64"/>
+              <text class="t-label-a" x="774" y="422">SEM DIVERGÊNCIA</text>
+              <text class="t-note"    x="774" y="440">frete FOB: o custo é da empresa</text>
+
+              <rect class="d-out-al" x="760" y="492" width="280" height="64"/>
+              <text class="t-label-f" x="774" y="522">COBRADO INDEVIDAMENTE</text>
+              <text class="t-note"    x="774" y="540">entra no e-mail diário</text>
+
+              <!-- ══ RODAPÉ ═══════════════════════════════════════════════════ -->
+              <line class="d-rule" x1="30" y1="596" x2="1070" y2="596"/>
+              <text class="t-note" x="30" y="613">Execução diária via GitHub Actions · resultado em Power BI e e-mail de divergências</text>
+              </svg>
+            </div>
+            <p class="diagram-cap mono"><span>Fluxo do pipeline, da coleta à classificação.</span><span class="cap-sm">Em telas pequenas, arraste o diagrama para o lado.</span></p>
+          </div>
+          <div class="rows" style="margin-top:34px">
+            <div class="row"><span class="row-i">01</span><p>O CT-e é cruzado com o <strong>cadastro de fornecedores</strong> (CIF, FOB ou cliente), casando por CNPJ e, quando não há correspondência, pela raiz do CNPJ — mas só quando todos os estabelecimentos daquela raiz têm o mesmo tipo. Chutar entre CIF e FOB inverteria a conclusão.</p></div>
+            <div class="row"><span class="row-i">02</span><p>A operação vem da <strong>natureza da NF-e vinculada</strong> ao CT-e — venda, devolução ou transferência. É fato fiscal, não inferência. Só na ausência de nota a operação é deduzida do tipo do fornecedor.</p></div>
+            <div class="row"><span class="row-i">03</span><p>Se o remetente é uma filial do próprio grupo, é transferência interna: <strong>não vira divergência</strong>. Foi preciso separar esse caso porque uma empresa irmã compartilhava a raiz de CNPJ e estava cadastrada como cliente.</p></div>
+            <div class="row"><span class="row-i">04</span><p>Sobra o alvo: fornecedor <strong>CIF</strong> com o grupo aparecendo como tomador — <span class="flag">cobrado indevidamente</span>. E um subproduto útil: remetente sem cadastro, ordenado por valor de frete, que mostra onde completar o cadastro rende mais.</p></div>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <span class="block-k mono">Como roda</span>
+          <p>
+            Um pacote em Python busca CT-e e NF-e no cofre fiscal via API REST, grava em PostgreSQL e aplica a regra
+            em SQL. O <strong>GitHub Actions executa todo dia</strong>, sem depender de máquina ligada; o resultado sai
+            em Power BI e em um e-mail com as divergências novas. O repositório é público, com dados sintéticos —
+            nada da empresa está versionado.
+          </p>
+        </div>
+
+        <div class="figures">
+          <div class="figure"><div class="fig-n">~1.270</div><span class="fig-l">CT-e classificados por dia</span></div>
+          <div class="figure"><div class="fig-n">10 + 2</div><span class="fig-l">Tabelas e views modeladas</span></div>
+          <div class="figure"><div class="fig-n">19</div><span class="fig-l">Empresas do grupo no cadastro</span></div>
+        </div>
+
+        <div class="case-links">
+          <a class="link" href="https://github.com/RuanLopes427/auditoria-frete-cte" target="_blank" rel="noopener">Ver o código no GitHub</a>
+          <a class="link" href="https://github.com/RuanLopes427/auditoria-frete-cte#readme" target="_blank" rel="noopener">Ler a documentação técnica</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASO — Logística & Supply Chain -->
+    <article class="case reveal" id="supply">
+      <div class="case-side">
+        <div class="side-block"><span class="side-k mono">Ano</span><p class="side-v"><b>2025</b></p></div>
+        <div class="side-block"><span class="side-k mono">Contexto</span><p class="side-v">Projeto de portfólio, base construída para reproduzir um cenário logístico real.</p></div>
+        <div class="side-block"><span class="side-k mono">O que fiz</span><p class="side-v">Modelagem dimensional · 59 medidas DAX · Design do painel</p></div>
+        <div class="side-block">
+          <span class="side-k mono">Stack</span>
+          <div class="tag-list"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Star Schema</span></div>
+        </div>
+      </div>
+      <div class="case-main">
+        <h3 class="case-title">Análise logística &amp; supply chain</h3>
+        <p class="case-thesis">Quanto do faturamento o frete come — e de quais clientes ele come mais.</p>
+
+        <div class="case-block">
+          <span class="block-k mono">O problema</span>
+          <p>
+            Uma distribuidora sabia seu faturamento, mas não sabia a margem <strong>depois</strong> do custo logístico.
+            Sem isso não dá para responder duas perguntas caras: quais clientes dão prejuízo depois do frete, e
+            qual transportadora está atrasando as entregas dos clientes que mais importam.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <span class="block-k mono">O que o painel mostra</span>
+          <div class="rows">
+            <div class="row"><span class="row-i">01</span><p><strong>49 clientes concentram 80% da receita.</strong> A curva ABC é calculada em DAX com ALL(), então ela se recalcula sozinha a cada filtro em vez de depender de uma classificação fixa.</p></div>
+            <div class="row"><span class="row-i">02</span><p><strong>OTIF de 75%:</strong> um em cada quatro pedidos não chega no prazo e completo. O impacto se concentra nos clientes classe A — que são os que menos podem esperar.</p></div>
+            <div class="row"><span class="row-i">03</span><p>O frete CIF é 2,44% do faturamento no agregado, mas <strong>clientes classe C pagam proporcionalmente três vezes mais frete</strong> que os classe A.</p></div>
+            <div class="row"><span class="row-i">04</span><p>O cruzamento margem × frete isolou <strong>23 clientes com margem abaixo de 20%</strong> depois do custo logístico — a lista que vai para renegociação.</p></div>
+          </div>
+        </div>
+
+        <div class="figures">
+          <div class="figure"><div class="fig-n">~50 mil</div><span class="fig-l">Linhas na tabela fato</span></div>
+          <div class="figure"><div class="fig-n">59</div><span class="fig-l">Medidas DAX</span></div>
+          <div class="figure"><div class="fig-n">4</div><span class="fig-l">Páginas de análise</span></div>
+        </div>
+
+        <div class="embed">
+          <div class="embed-bar">
+            <span class="mono">Painel interativo · Power BI Service</span>
+            <a class="link" href="https://app.powerbi.com/view?r=eyJrIjoiODZlZGFlYTEtNTgwNi00MTc0LWIwMjEtMjg3MDk3YTdiYjllIiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9" target="_blank" rel="noopener">Tela cheia</a>
+          </div>
+          <div class="embed-frame">
+            <iframe title="Análise Logística e Supply Chain" loading="lazy" src="https://app.powerbi.com/view?r=eyJrIjoiODZlZGFlYTEtNTgwNi00MTc0LWIwMjEtMjg3MDk3YTdiYjllIiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASO — People Analytics -->
+    <article class="case reveal" id="people">
+      <div class="case-side">
+        <div class="side-block"><span class="side-k mono">Ano</span><p class="side-v"><b>2025</b></p></div>
+        <div class="side-block"><span class="side-k mono">Contexto</span><p class="side-v">Projeto de portfólio sobre a base pública de RH da IBM (1.470 colaboradores).</p></div>
+        <div class="side-block"><span class="side-k mono">O que fiz</span><p class="side-v">Data warehouse em T-SQL · Score de risco · Painel executivo</p></div>
+        <div class="side-block">
+          <span class="side-k mono">Stack</span>
+          <div class="tag-list"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Star Schema</span><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+        </div>
+      </div>
+      <div class="case-main">
+        <h3 class="case-title">People analytics: turnover e risco de saída</h3>
+        <p class="case-thesis">Quem saiu, por que saiu, e quem sai a seguir se nada mudar.</p>
+
+        <div class="case-block">
+          <span class="block-k mono">O problema</span>
+          <p>
+            Relatórios de RH costumam parar na taxa de turnover do mês. Isso diz que a casa está pegando fogo,
+            não onde está o fogo. O projeto separa a análise em três camadas — descritiva, diagnóstica e preditiva —
+            para que cada uma responda a uma pergunta diferente.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <span class="block-k mono">O que os dados mostraram</span>
+          <div class="rows">
+            <div class="row"><span class="row-i">01</span><p><strong>34,88% das saídas acontecem no primeiro ano.</strong> Quem está há menos de doze meses sai muito mais do que quem já passou dessa faixa — o problema é de entrada, não de carreira longa.</p></div>
+            <div class="row"><span class="row-i">02</span><p>Quem faz hora extra tem <strong>30,53% de turnover</strong>, contra 10,44% de quem não faz. Quase três vezes mais.</p></div>
+            <div class="row"><span class="row-i">03</span><p>O score de risco, escrito em SQL e recalculado em DAX, marcou <strong>60 pessoas ativas em risco crítico</strong>, com defasagem salarial de 13% em relação ao grupo de baixo risco.</p></div>
+            <div class="row"><span class="row-i">04</span><p>O cruzamento salário × risco confirma a direção: <strong>salário é o fator com maior peso</strong> entre os disponíveis na base.</p></div>
+          </div>
+        </div>
+
+        <div class="figures">
+          <div class="figure"><div class="fig-n">1.470</div><span class="fig-l">Colaboradores analisados</span></div>
+          <div class="figure"><div class="fig-n">16,12%</div><span class="fig-l">Taxa de turnover</span></div>
+          <div class="figure"><div class="fig-n">1 + 5</div><span class="fig-l">Fato e dimensões no modelo</span></div>
+        </div>
+
+        <div class="embed">
+          <div class="embed-bar">
+            <span class="mono">Painel interativo · Power BI Service</span>
+            <a class="link" href="https://app.powerbi.com/view?r=eyJrIjoiNmVmYzRiNGEtOGFhNi00NjA2LWE2YzQtODVlYWVkZWVkYTcyIiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9&embedImagePlaceholder=true" target="_blank" rel="noopener">Tela cheia</a>
+          </div>
+          <div class="embed-frame">
+            <iframe title="People Analytics: turnover e risco de retenção" loading="lazy" src="https://app.powerbi.com/view?r=eyJrIjoiNmVmYzRiNGEtOGFhNi00NjA2LWE2YzQtODVlYWVkZWVkYTcyIiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9&embedImagePlaceholder=true" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASO — Hashtag Eletro -->
+    <article class="case reveal" id="eletro">
+      <div class="case-side">
+        <div class="side-block"><span class="side-k mono">Ano</span><p class="side-v"><b>2025</b></p></div>
+        <div class="side-block"><span class="side-k mono">Contexto</span><p class="side-v">Exercício de análise comercial sobre base fictícia de varejo. Foi por onde comecei.</p></div>
+        <div class="side-block"><span class="side-k mono">O que fiz</span><p class="side-v">Modelagem · Time intelligence · Análise descritiva</p></div>
+        <div class="side-block">
+          <span class="side-k mono">Stack</span>
+          <div class="tag-list"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Excel</span></div>
+        </div>
+      </div>
+      <div class="case-main">
+        <h3 class="case-title">Análise comercial de varejo</h3>
+        <p class="case-thesis">Onde o faturamento cresce sem que a margem acompanhe.</p>
+
+        <div class="case-block">
+          <span class="block-k mono">O que a análise separou</span>
+          <div class="rows">
+            <div class="row"><span class="row-i">01</span><p>Eletrônicos são <strong>68% do faturamento e 41% do lucro</strong>: categoria grande de margem apertada, puxada para baixo pelo custo de devolução.</p></div>
+            <div class="row"><span class="row-i">02</span><p>Faturamento <strong>+12,4% ao ano</strong> com pedidos praticamente estáveis — o crescimento veio do ticket médio, não de mais clientes.</p></div>
+            <div class="row"><span class="row-i">03</span><p>Novembro e dezembro concentram <strong>38% do ano</strong>, o que muda como o estoque e a operação precisam ser planejados.</p></div>
+          </div>
+        </div>
+
+        <div class="embed">
+          <div class="embed-bar">
+            <span class="mono">Painel interativo · Power BI Service</span>
+            <a class="link" href="https://app.powerbi.com/view?r=eyJrIjoiZGMzMzMzNmMtMzZhYi00NTBhLTg5NDctNzAyZTYyNDg0M2E5IiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9" target="_blank" rel="noopener">Tela cheia</a>
+          </div>
+          <div class="embed-frame">
+            <iframe title="Análise comercial de varejo" loading="lazy" src="https://app.powerbi.com/view?r=eyJrIjoiZGMzMzMzNmMtMzZhYi00NTBhLTg5NDctNzAyZTYyNDg0M2E5IiwidCI6ImJiZDhmNjhkLWNkODQtNDc2MC1hMmQ0LWQwNTQyMTEyOTRmYiJ9" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ─── FERRAMENTAS ──────────────────────────────────────────── -->
+<section class="section" id="ferramentas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Ferramentas</h2>
+      <span class="mono">Por frequência de uso, não por nota</span>
+    </div>
+    <div class="tools reveal">
+      <div class="tool-row">
+        <span class="tool-k mono">Todo dia<span>No trabalho, há mais de um ano</span></span>
+        <div class="tool-v">
+          Power BI · DAX · Power Query · Excel · ERP Protheus
+          <span>Construo e mantenho os painéis de custo de frete e de faturamento usados por outras equipes — o que inclui aguentar mudança de fonte, refresh quebrado e pedido de última hora.</span>
+        </div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-k mono">Com frequência<span>Em projetos, do início ao fim</span></span>
+        <div class="tool-v">
+          SQL (SQL Server e PostgreSQL) · Modelagem Star Schema · Python · Git
+          <span>Do modelo dimensional ao pipeline de auditoria: escrevo a consulta, desenho as tabelas e versiono o que construo.</span>
+        </div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-k mono">Aprofundando<span>Onde estou colocando o tempo agora</span></span>
+        <div class="tool-v">
+          Python + SQL: escrita e atualização de dados pela aplicação · Automação de rotinas repetitivas
+          <span>Em SQL já trabalho com CTEs e funções de janela; agora o foco é o outro lado — inserir e atualizar dados a partir do Python, com transação e validação, em vez de só ler. Em paralelo, automação das rotinas que hoje ainda são feitas clique a clique.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FORMAÇÃO ─────────────────────────────────────────────── -->
+<section class="section" id="formacao">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Formação</h2>
+      <span class="mono">Graduação e cursos</span>
+    </div>
+    <div class="edu reveal">
+      <div class="edu-row">
+        <span class="mono">2026–2028</span>
+        <div class="edu-name">Análise e Desenvolvimento de Sistemas<span>UNINTER · graduação tecnológica</span></div>
+        <span class="edu-state on">Cursando</span>
+      </div>
+      <div class="edu-row">
+        <span class="mono">118 horas</span>
+        <div class="edu-name">Power BI Impressionador<span>Hashtag Treinamentos</span></div>
+        <span class="edu-state">Concluído</span>
+      </div>
+      <div class="edu-row">
+        <span class="mono">90 horas</span>
+        <div class="edu-name">SQL Impressionador<span>Hashtag Treinamentos</span></div>
+        <span class="edu-state">Concluído</span>
+      </div>
+      <div class="edu-row">
+        <span class="mono">30 horas</span>
+        <div class="edu-name">Excel Avançado<span>Fundação Bradesco</span></div>
+        <span class="edu-state">Concluído</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTATO ──────────────────────────────────────────────── -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2 class="reveal">Vamos <em>conversar</em>.</h2>
+    <p class="contact-lead reveal">
+      Gosto de trocar ideia sobre dados, frete e BI — dúvidas sobre qualquer um dos projetos daqui,
+      sugestões ou só uma conversa sobre o assunto. Respondo rápido.
+    </p>
+    <div class="contact-list reveal">
+      <a class="contact-item" href="mailto:ruanestevao51@gmail.com">
+        <span class="contact-k">E-mail</span>
+        <span class="contact-v">ruanestevao51@gmail.com</span>
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/ruan-lopes-8556573b0" target="_blank" rel="noopener">
+        <span class="contact-k">LinkedIn</span>
+        <span class="contact-v">/in/ruan-lopes-8556573b0</span>
+      </a>
+      <a class="contact-item" href="https://github.com/RuanLopes427" target="_blank" rel="noopener">
+        <span class="contact-k">GitHub</span>
+        <span class="contact-v">/RuanLopes427</span>
+      </a>
+      <button class="contact-item" type="button" data-cv>
+        <span class="contact-k">Currículo</span>
+        <span class="contact-v">baixar .docx</span>
+      </button>
+    </div>
+
+    <div class="foot mono">
+      <span>Ruan Estevão Barbosa Lopes · Recife-PE · 2026</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+</body>
+</html>

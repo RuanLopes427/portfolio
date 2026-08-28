@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Ruan Lopes">
+  <rect width="32" height="32" rx="6" fill="#0E5A5B"/>
+  <g stroke="#E6E7E2" stroke-width="2.6" stroke-linecap="round">
+    <path d="M8 11h16"/>
+    <path d="M8 16h16"/>
+  </g>
+  <path d="M8 21h16" stroke="#E9857A" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

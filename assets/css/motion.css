@@ -1,0 +1,12 @@
+/* Animação de entrada e respeito a prefers-reduced-motion.
+   Carregado na ordem declarada em index.html — a cascata depende disso. */
+
+/* ─── REVEAL ─────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .ledger-track{animation:none}
+  *{transition-duration:.01ms!important}
+}

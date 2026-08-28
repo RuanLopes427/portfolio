@@ -1,0 +1,27 @@
+/* Reset, corpo do documento e utilitários tipográficos.
+   Carregado na ordem declarada em index.html — a cascata depende disso. */
+
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  font-size:16px;
+  overflow-x:hidden;
+  transition:background .35s ease,color .35s ease;
+}
+img,iframe{max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+
+/* utilitários tipográficos ------------------------------------ */
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--ink-2)}
+

@@ -1,0 +1,25 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# OneDrive / Office
+~$*
+*.tmp
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências (caso o projeto ganhe build no futuro)
+node_modules/
+dist/
+.cache/
+
+# Versão antiga de arquivo único, mantida só localmente até a migração ser conferida
+Meu_Portfolio_1.html
+
+# Config local do Claude Code
+.claude/

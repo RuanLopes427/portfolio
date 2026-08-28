@@ -1,0 +1,43 @@
+/* Tokens: paleta, tipografia e medidas. Único lugar onde cor vira valor.
+   Carregado na ordem declarada em index.html — a cascata depende disso. */
+
+/* ─────────────────────────────────────────────────────────────
+   TOKENS
+   Papel: cinza-esverdeado de formulário contínuo.
+   Petróleo: única cor de marca.
+   Vermelho: reservado para marcação de divergência. Nada mais.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --paper:#E6E7E2;
+  --paper-2:#DEDFD8;
+  --paper-3:#D5D7CF;
+  --ink:#16181A;
+  --ink-2:#585D5E;
+  --ink-3:#868B89;
+  --rule:#C6C9C0;
+  --accent:#0E5A5B;
+  --accent-ink:#0A4445;
+  --accent-soft:rgba(14,90,91,.09);
+  --flag:#A32B22;
+  --flag-soft:rgba(163,43,34,.10);
+  --display:'Bricolage Grotesque','Archivo',system-ui,sans-serif;
+  --sans:'Archivo',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1180px;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#141719;
+  --paper-2:#1B1E20;
+  --paper-3:#23272A;
+  --ink:#E8E9E4;
+  --ink-2:#A0A5A2;
+  --ink-3:#767B79;
+  --rule:#2F3336;
+  --accent:#4FB3AE;
+  --accent-ink:#7FD0CB;
+  --accent-soft:rgba(79,179,174,.12);
+  --flag:#E0776B;
+  --flag-soft:rgba(224,119,107,.12);
+  color-scheme:dark;
