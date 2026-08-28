@@ -1,0 +1,14 @@
+# Normaliza quebras de linha: LF no repositório, nativo no disco de cada um.
+* text=auto eol=lf
+
+*.html text
+*.css  text
+*.js   text
+*.svg  text
+*.md   text
+*.yml  text
+
+*.docx binary
+*.png  binary
+*.jpg  binary
+*.pdf  binary
