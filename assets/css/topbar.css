@@ -1,4 +1,4 @@
-/* Barra superior fixa: nome, navegação, botões de currículo e tema.
+/* Barra superior fixa: nome, navegação, link do GitHub e botão de tema.
    Carregado na ordem declarada em index.html — a cascata depende disso. */
 
 /* ─── BARRA SUPERIOR ─────────────────────────────────────────── */
@@ -16,21 +16,21 @@
 }
 .topbar-name b{font-weight:500}
 .topbar-nav{display:flex;align-items:center;gap:22px}
-.topbar-nav a{
+.topbar-nav a:not(.top-btn){
   font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-2);text-decoration:none;padding:4px 0;
   border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
 }
-.topbar-nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
-.cv-btn{
+.topbar-nav a:not(.top-btn):hover{color:var(--ink);border-bottom-color:var(--accent)}
+.top-btn{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
   background:var(--ink);color:var(--paper);border:1px solid var(--ink);
-  padding:8px 13px;cursor:pointer;white-space:nowrap;
+  padding:8px 13px;cursor:pointer;white-space:nowrap;text-decoration:none;
   transition:background .18s,color .18s,border-color .18s;
 }
-.cv-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-html[data-theme="dark"] .cv-btn:hover{color:#101314}
+.top-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+html[data-theme="dark"] .top-btn:hover{color:#101314}
 .icon-btn{
   width:30px;height:30px;display:grid;place-items:center;flex-shrink:0;
   background:none;border:1px solid var(--rule);border-radius:0;
@@ -41,12 +41,12 @@ html[data-theme="dark"] .icon-moon{display:none}
 html[data-theme="light"] .icon-sun{display:none}
 @media(max-width:860px){.topbar-nav .hide-sm{display:none}}
 @media(max-width:620px){
-  .topbar-nav a{display:none}
+  .topbar-nav a:not(.top-btn){display:none}
   .topbar-nav{gap:12px}
   .topbar-name{font-size:.68rem;letter-spacing:.1em}
   .topbar-name .mid{display:none}
 }
 @media(max-width:420px){
-  .cv-btn{padding:8px 10px;font-size:.62rem;letter-spacing:.1em}
+  .top-btn{padding:8px 10px;font-size:.62rem;letter-spacing:.1em}
 }
 

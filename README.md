@@ -1,26 +1,27 @@
 # Portfólio — Ruan Lopes
 
-Site pessoal de um analista de dados que veio da operação logística. Página única,
+Site pessoal com meus projetos de backend em Java e Python. Página única,
 estática, sem framework e sem etapa de build: HTML, CSS e JavaScript puros.
 
-**No ar:** https://ruanlopes427.github.io/portfolio/ *(ajuste a URL depois de publicar)*
+**No ar:** https://ruanlopes427.github.io/portfolio/
 
 ---
 
 ## O que tem aqui
 
-Quatro estudos de caso, do trabalho real e de projetos de estudo:
+Estudos de caso, do trabalho real e de projetos pessoais:
 
 | Projeto | O que é | Stack |
 |---|---|---|
+| **StockFlow** | API REST de controle de estoque, com movimentações imutáveis e estorno | Java · Spring Boot · PostgreSQL · Flyway · JUnit |
 | **Auditoria de frete CT-e** | Pipeline em produção que classifica CT-e de entrada e aponta cobrança indevida de frete CIF | Python · PostgreSQL · SQL · API REST · GitHub Actions · Power BI |
-| **Análise logística & supply chain** | Custo de transporte por filial, fornecedor e transportadora | Power BI · DAX |
-| **People analytics** | Turnover e risco de saída | Power BI · DAX |
-| **Análise comercial de varejo** | Desempenho de vendas | Power BI · DAX |
+| **Estudos em Java** | Do console à primeira API com Spring Boot | Java · JDBC · Spring Boot · JPA |
+| **Dados e BI** | Três painéis: logística, people analytics e varejo | Power BI · DAX · SQL Server |
 
-O código do pipeline de auditoria vive em repositório próprio:
+O código vive em repositórios próprios:
+[stockflow-springboot](https://github.com/RuanLopes427/stockflow-springboot) e
 [auditoria-frete-cte](https://github.com/RuanLopes427/auditoria-frete-cte).
-Dados da empresa não entram em nenhum dos dois — o que aparece no site é amostra sintética.
+Dados da empresa não entram em nenhum deles: o que aparece no site é amostra sintética.
 
 ---
 
@@ -36,16 +37,13 @@ Dados da empresa não entram em nenhum dos dois — o que aparece no site é amo
 │   │   ├── topbar.css          # barra fixa
 │   │   ├── hero.css            # chamada, metadados, fita de auditoria
 │   │   ├── sections.css        # esqueleto das seções + "Agora"
-│   │   ├── cases.css           # estudos de caso, diagrama, embeds
+│   │   ├── cases.css           # estudos de caso, diagrama, links
 │   │   ├── panels.css          # ferramentas, formação, contato, rodapé
 │   │   └── motion.css          # animação de entrada e reduced-motion
 │   ├── js/                     # um arquivo por comportamento
 │   │   ├── theme.js            # botão claro/escuro
 │   │   ├── ledger.js           # fita de CT-e do hero
-│   │   ├── reveal.js           # revelar ao rolar
-│   │   └── cv.js               # download do currículo
-│   ├── docs/
-│   │   └── Ruan_Lopes_Analista_de_Dados.docx
+│   │   └── reveal.js           # revelar ao rolar
 │   └── favicon.svg
 ├── .github/workflows/deploy.yml
 ├── .editorconfig
@@ -60,10 +58,6 @@ e `motion.css` por último; o resto segue a ordem em que as regiões aparecem na
 
 ## Decisões que valem explicação
 
-- **Currículo como arquivo, não como base64.** A versão anterior carregava o `.docx`
-  embutido em uma string base64 dentro do HTML — cerca de 40 KB baixados por toda visita,
-  inclusive por quem nunca clicava no botão. Agora o arquivo está em `assets/docs/` e só
-  é buscado no clique.
 - **Tema aplicado antes da primeira pintura.** Um script mínimo no `<head>` lê a
   preferência salva; sem ele, quem usa tema escuro veria um flash branco a cada carregamento.
   O botão em si fica no `theme.js`, com `defer`.
@@ -104,7 +98,6 @@ O workflow em `.github/workflows/deploy.yml` publica a cada push na `main`.
 |---|---|
 | Texto, projetos, links | `index.html` |
 | Cores (claro e escuro) | `assets/css/tokens.css` |
-| Currículo | substitua o `.docx` em `assets/docs/` e ajuste `CV_URL` em `assets/js/cv.js` |
 | Registros da fita do hero | array `registros` em `assets/js/ledger.js` |
 
 Para adicionar um estudo de caso, copie um `<article class="case reveal">` inteiro
@@ -114,12 +107,11 @@ dentro da seção `#trabalho`, troque o `id` e o conteúdo. O CSS já cobre a es
 
 ## Licença
 
-Código sob [MIT](LICENSE). Os textos, os projetos descritos e o currículo são de
+Código sob [MIT](LICENSE). Os textos e os projetos descritos são de
 autoria de Ruan Estevão Barbosa Lopes e não estão cobertos por ela — use o código
 à vontade, o conteúdo não.
 
 ---
 
-**Contato** · [ruanestevao51@gmail.com](mailto:ruanestevao51@gmail.com) ·
-[LinkedIn](https://linkedin.com/in/ruan-lopes-8556573b0) ·
+**Contato** · [LinkedIn](https://linkedin.com/in/ruan-lopes-8556573b0) ·
 [GitHub](https://github.com/RuanLopes427)

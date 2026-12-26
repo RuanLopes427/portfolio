@@ -1,4 +1,4 @@
-/* Estudos de caso: grade, achados, números, diagrama e embeds de dashboard.
+/* Estudos de caso: grade, achados, números, diagrama e links.
    Carregado na ordem declarada em index.html — a cascata depende disso. */
 
 /* ─── ESTUDOS DE CASO ────────────────────────────────────────── */
@@ -72,17 +72,7 @@
   .diagram{padding:16px 14px 14px}
   .diagram-scroll svg{min-width:740px}
 }
-/* embed do dashboard ------------------------------------------ */
-.embed{margin-top:34px}
-.embed-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
-  border:1px solid var(--rule);border-bottom:0;padding:9px 12px;background:var(--paper-2);
-}
-.embed-bar .mono{min-width:0;overflow-wrap:anywhere}
-.embed-bar .mono{color:var(--ink-3);font-size:.63rem}
-.embed-frame{width:100%;border:1px solid var(--rule);background:var(--paper-2);aspect-ratio:16/10}
-@media(max-width:700px){.embed-frame{aspect-ratio:auto;height:62vh;min-height:340px;max-height:540px}}
-.embed-frame iframe{width:100%;height:100%;border:0;display:block}
+/* links dos estudos de caso ----------------------------------- */
 .link{
   font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);
